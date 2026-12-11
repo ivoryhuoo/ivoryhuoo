@@ -5,7 +5,7 @@
 </picture>
 
 <p align="center">
-  <b>Hi, I'm Ivory 👋</b> I built my portfolio as a city you can walk around, one brick at a time.
+  <b>Hi, I'm Ivory 👋</b> I love to build: apps, teams, events, and now a whole city.
 </p>
 
 <p align="center">
