@@ -526,16 +526,16 @@ def email_button() -> str:
 # labels that fall inside it; side by side, the pieces join up. That keeps every station to two
 # lines of text (name, caption) at a readable size while all ten fit across a README.
 STATIONS = [  # (name, caption)
-    ("City Hall", "About & contact"),
+    ("City Hall", "About & Contact"),
     ("Data Centre", "Internships"),
-    ("Product Studio", "Case studies"),
-    ("Arcade", "Side projects"),
-    ("Campus", "School & thesis"),
-    ("Community Centre", "Clubs & leadership"),
-    ("Events Garden", "Events I planned"),
+    ("Product Studio", "Case Studies"),
+    ("Arcade", "Side Projects"),
+    ("Campus", "Schools & Thesis"),
+    ("Community Centre", "Clubs & Leadership"),
+    ("Events Garden", "Events Planned"),
     ("Airport", "Travels"),
-    ("Post Office", "Email & resume"),
-    ("Construction Site", "What's new"),
+    ("Post Office", "Email & Resume"),
+    ("Construction Site", "What's New"),
 ]
 STATION_W, STATION_H, LINE_Y = 80, 84, 42
 NAME_PX, CAP_PX = 11.5, 9.5
