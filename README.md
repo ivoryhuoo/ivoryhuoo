@@ -27,12 +27,13 @@
 
 ### 🗺️ City map
 
-<p align="center">
-  <img alt="Ivory Line" src="assets/line/label.svg"><br>
-  <a href="https://ivoryhuoo.github.io"><img alt="City Hall" src="assets/line/station-01.svg" width="10%"></a><a href="https://ivoryhuoo.github.io"><img alt="Data Centre" src="assets/line/station-02.svg" width="10%"></a><a href="https://ivoryhuoo.github.io"><img alt="Product Studio" src="assets/line/station-03.svg" width="10%"></a><a href="https://ivoryhuoo.github.io"><img alt="Arcade" src="assets/line/station-04.svg" width="10%"></a><a href="https://ivoryhuoo.github.io"><img alt="Campus" src="assets/line/station-05.svg" width="10%"></a><a href="https://ivoryhuoo.github.io"><img alt="Community Centre" src="assets/line/station-06.svg" width="10%"></a><a href="https://ivoryhuoo.github.io"><img alt="Events Garden" src="assets/line/station-07.svg" width="10%"></a><a href="https://ivoryhuoo.github.io"><img alt="Airport" src="assets/line/station-08.svg" width="10%"></a><a href="https://ivoryhuoo.github.io"><img alt="Post Office" src="assets/line/station-09.svg" width="10%"></a><a href="https://ivoryhuoo.github.io"><img alt="Construction Site" src="assets/line/station-10.svg" width="10%"></a>
+<p>
+  <img alt="Ivory Line" src="assets/line/ivory-line-label.svg" align="absmiddle"> Step inside at <a href="https://ivoryhuoo.github.io">ivoryhuoo.github.io</a>
 </p>
 
-<sub>Every building is a section of the portfolio. Step inside at <a href="https://ivoryhuoo.github.io">ivoryhuoo.github.io</a>.</sub>
+<p align="center">
+  <a href="https://ivoryhuoo.github.io"><img alt="City Hall" src="assets/line/station-01.svg" width="10%"></a><a href="https://ivoryhuoo.github.io"><img alt="Data Centre" src="assets/line/station-02.svg" width="10%"></a><a href="https://ivoryhuoo.github.io"><img alt="Product Studio" src="assets/line/station-03.svg" width="10%"></a><a href="https://ivoryhuoo.github.io"><img alt="Arcade" src="assets/line/station-04.svg" width="10%"></a><a href="https://ivoryhuoo.github.io"><img alt="Campus" src="assets/line/station-05.svg" width="10%"></a><a href="https://ivoryhuoo.github.io"><img alt="Community Centre" src="assets/line/station-06.svg" width="10%"></a><a href="https://ivoryhuoo.github.io"><img alt="Events Garden" src="assets/line/station-07.svg" width="10%"></a><a href="https://ivoryhuoo.github.io"><img alt="Airport" src="assets/line/station-08.svg" width="10%"></a><a href="https://ivoryhuoo.github.io"><img alt="Post Office" src="assets/line/station-09.svg" width="10%"></a><a href="https://ivoryhuoo.github.io"><img alt="Construction Site" src="assets/line/station-10.svg" width="10%"></a>
+</p>
 
 ### 🧱 Building materials
 

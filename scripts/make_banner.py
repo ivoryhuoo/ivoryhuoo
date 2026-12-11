@@ -591,12 +591,17 @@ text{{font-family:{FONT_STACK}}}
 
 
 def line_label() -> str:
-    """The pink IVORY LINE sign above the map."""
-    label, px = "IVORY LINE", 2
-    w, h = round(text_width(label, px)), 7 * px + 8  # 8 px of space under it, above the labels
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Ivory Line" shape-rendering="crispEdges">
+    """The Ivory Line's name sign: white pixel letters on a box in the line's pink. A strip of
+    transparent space on the left lines its edge up with the round start of the line below
+    (the cap sits at x=12 of the first 80 px station)."""
+    label, px, pad_x, pad_y, indent = "IVORY LINE", 2, 8, 5, 12
+    tw, th = text_width(label, px), 7 * px
+    bw, bh = round(tw + 2 * pad_x), th + 2 * pad_y
+    w = indent + bw
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {bh}" width="{w}" height="{bh}" role="img" aria-label="Ivory Line">
 <title>Ivory Line</title>
-{pixel_text(label, 0, 0, px, P["pink"])}
+<rect x="{indent}" y="0" width="{bw}" height="{bh}" rx="3" fill="{P["pink"]}"/>
+<g shape-rendering="crispEdges">{pixel_text(label, indent + pad_x, pad_y, px, "#fff")}</g>
 </svg>
 '''
 
@@ -609,7 +614,7 @@ if __name__ == "__main__":
     (OUT / "email-button.svg").write_text(email_button(), encoding="utf-8")
     line = OUT / "line"
     line.mkdir(exist_ok=True)
-    (line / "label.svg").write_text(line_label(), encoding="utf-8")
+    (line / "ivory-line-label.svg").write_text(line_label(), encoding="utf-8")
     for i in range(len(STATIONS)):
         (line / f"station-{i + 1:02d}.svg").write_text(station(i), encoding="utf-8")
     print("wrote", ", ".join(p.name for p in sorted(OUT.glob("*.svg"))), "and", len(list(line.glob("*.svg"))), "line SVGs")
