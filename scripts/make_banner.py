@@ -3,8 +3,8 @@
 
     python3 scripts/make_banner.py
 
-writes assets/banner.svg, assets/banner-night.svg, and the visit, linkedin and email
-buttons in assets/.
+writes assets/banner.svg, assets/banner-night.svg, the visit, linkedin and email buttons,
+and the Ivory Line map (assets/line/) in assets/.
 Colours come from ivoryhuoo.github.io/src/world/palette.ts, so the README matches
 the site. Animation is CSS inside the SVG (GitHub strips CSS from the README
 itself, but not from an SVG shown as an image), and it stops for visitors who
@@ -518,6 +518,82 @@ def linkedin_button() -> str:
 def email_button() -> str:
     return small_button("✉ EMAIL", "Email", P["yellow"], P["yellowEdge"])
 
+# ---- the Ivory Line: a subway-style map of the city, one SVG per station --------------------
+# GitHub can't make parts of one image clickable, so each station is its own image. They share
+# one size and the line runs edge to edge, so placed side by side they join up into one line.
+# (name lines, caption lines): long names and captions are broken by hand to fit STATION_W.
+STATIONS = [
+    (["City Hall"], ["about & contact"]),
+    (["Data Centre"], ["internships"]),
+    (["Product", "Studio"], ["case studies"]),
+    (["Arcade"], ["side projects"]),
+    (["Campus"], ["school & thesis"]),
+    (["Community", "Centre"], ["clubs &", "leadership"]),
+    (["Events", "Garden"], ["events I", "planned"]),
+    (["Airport"], ["travels"]),
+    (["Post Office"], ["email & resume"]),
+    (["Construction", "Site"], ["what's new"]),
+]
+STATION_W, STATION_H, LINE_Y = 80, 132, 66
+NAME_PX, NAME_LH, CAP_PX, CAP_LH = 11.5, 13, 9.5, 11.5
+FONT_STACK = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
+
+
+def _esc(s: str) -> str:
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace("'", "&#39;")
+
+
+def station(i: int) -> str:
+    """Station i (0-based). Odd stations (1st, 3rd, ...) are labelled above the line, even below."""
+    names, caps = STATIONS[i]
+    first, last = i == 0, i == len(STATIONS) - 1
+    cx, cy = STATION_W / 2, LINE_Y
+    lines = [("n", s) for s in names] + [("c", s) for s in caps]
+    above = i % 2 == 0
+    placed = []
+    if above:  # stack upwards from just above the dot
+        y = cy - 17
+        for k, (kind, s) in enumerate(reversed(lines)):
+            placed.append((kind, s, y))
+            nxt = list(reversed(lines))[k + 1][0] if k + 1 < len(lines) else kind
+            y -= NAME_LH if nxt == "n" else CAP_LH
+    else:  # stack downwards from just below the dot
+        y = cy + 26
+        for k, (kind, s) in enumerate(lines):
+            placed.append((kind, s, y))
+            y += NAME_LH if (lines[k + 1][0] if k + 1 < len(lines) else kind) == "n" else CAP_LH
+    text = "".join(
+        f'<text class="{kind}" x="{cx:g}" y="{y:g}">{_esc(s)}</text>' for kind, s, y in placed
+    )
+    # the line: edge to edge, except the two ends of the whole line, which stop short with a round cap
+    x0 = cx - 24 if first else -1
+    x1 = cx + 24 if last else STATION_W + 1
+    label = " · ".join([" ".join(names), " ".join(caps)])
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {STATION_W} {STATION_H}" width="{STATION_W}" height="{STATION_H}" role="img" aria-label="{_esc(label)}">
+<title>{_esc(label)}</title>
+<style>
+text{{font-family:{FONT_STACK};text-anchor:middle}}
+.n{{font-size:{NAME_PX}px;font-weight:700;fill:#1F2328}}
+.c{{font-size:{CAP_PX}px;fill:#59636E}}
+@media (prefers-color-scheme:dark){{.n{{fill:#F0F6FC}}.c{{fill:#9198A1}}}}
+</style>
+<line x1="{x0:g}" y1="{cy}" x2="{x1:g}" y2="{cy}" stroke="{P["pink"]}" stroke-width="8" stroke-linecap="{"round" if first or last else "butt"}"/>
+<circle cx="{cx:g}" cy="{cy}" r="6.5" fill="#fff" stroke="{P["ink"]}" stroke-width="2.5"/>
+{text}
+</svg>
+'''
+
+
+def line_label() -> str:
+    """The pink IVORY LINE sign above the map."""
+    label, px = "IVORY LINE", 2
+    w, h = round(text_width(label, px)), 7 * px
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Ivory Line" shape-rendering="crispEdges">
+<title>Ivory Line</title>
+{pixel_text(label, 0, 0, px, P["pink"])}
+</svg>
+'''
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     (OUT / "banner.svg").write_text(banner(False), encoding="utf-8")
@@ -525,4 +601,9 @@ if __name__ == "__main__":
     (OUT / "visit-button.svg").write_text(visit_button(), encoding="utf-8")
     (OUT / "linkedin-button.svg").write_text(linkedin_button(), encoding="utf-8")
     (OUT / "email-button.svg").write_text(email_button(), encoding="utf-8")
-    print("wrote", ", ".join(p.name for p in sorted(OUT.glob("*.svg"))))
+    line = OUT / "line"
+    line.mkdir(exist_ok=True)
+    (line / "label.svg").write_text(line_label(), encoding="utf-8")
+    for i in range(len(STATIONS)):
+        (line / f"station-{i + 1:02d}.svg").write_text(station(i), encoding="utf-8")
+    print("wrote", ", ".join(p.name for p in sorted(OUT.glob("*.svg"))), "and", len(list(line.glob("*.svg"))), "line SVGs")

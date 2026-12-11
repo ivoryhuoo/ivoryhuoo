@@ -27,20 +27,10 @@
 
 ### 🗺️ City map
 
-<table>
-  <tr>
-    <td align="center"><a href="https://ivoryhuoo.github.io">🏛️<br><b>City Hall</b></a><br><sub>about me</sub></td>
-    <td align="center"><a href="https://ivoryhuoo.github.io">🖥️<br><b>Data Centre</b></a><br><sub>internships</sub></td>
-    <td align="center"><a href="https://ivoryhuoo.github.io">🕹️<br><b>Arcade</b></a><br><sub>side projects</sub></td>
-    <td align="center"><a href="https://ivoryhuoo.github.io">🏘️<br><b>Community Centre</b></a><br><sub>clubs &amp; leadership</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="https://ivoryhuoo.github.io">💒<br><b>Wedding Garden</b></a><br><sub>events I've planned</sub></td>
-    <td align="center"><a href="https://ivoryhuoo.github.io">✈️<br><b>Airport</b></a><br><sub>exchange &amp; travels</sub></td>
-    <td align="center"><a href="https://ivoryhuoo.github.io">🍜<br><b>Food Court</b></a><br><sub>off the clock</sub></td>
-    <td align="center"><a href="https://ivoryhuoo.github.io">🏗️<br><b>Construction Site</b></a><br><sub>what's new</sub></td>
-  </tr>
-</table>
+<p align="center">
+  <img alt="Ivory Line" src="assets/line/label.svg"><br>
+  <a href="https://ivoryhuoo.github.io"><img alt="City Hall" src="assets/line/station-01.svg"></a><a href="https://ivoryhuoo.github.io"><img alt="Data Centre" src="assets/line/station-02.svg"></a><a href="https://ivoryhuoo.github.io"><img alt="Product Studio" src="assets/line/station-03.svg"></a><a href="https://ivoryhuoo.github.io"><img alt="Arcade" src="assets/line/station-04.svg"></a><a href="https://ivoryhuoo.github.io"><img alt="Campus" src="assets/line/station-05.svg"></a><a href="https://ivoryhuoo.github.io"><img alt="Community Centre" src="assets/line/station-06.svg"></a><a href="https://ivoryhuoo.github.io"><img alt="Events Garden" src="assets/line/station-07.svg"></a><a href="https://ivoryhuoo.github.io"><img alt="Airport" src="assets/line/station-08.svg"></a><a href="https://ivoryhuoo.github.io"><img alt="Post Office" src="assets/line/station-09.svg"></a><a href="https://ivoryhuoo.github.io"><img alt="Construction Site" src="assets/line/station-10.svg"></a>
+</p>
 
 <sub>Every building is a section of the portfolio. Step inside at <a href="https://ivoryhuoo.github.io">ivoryhuoo.github.io</a>.</sub>
 

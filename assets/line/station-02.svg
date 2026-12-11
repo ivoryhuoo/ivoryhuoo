@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 132" width="80" height="132" role="img" aria-label="Data Centre · internships">
+<title>Data Centre · internships</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;text-anchor:middle}
+.n{font-size:11.5px;font-weight:700;fill:#1F2328}
+.c{font-size:9.5px;fill:#59636E}
+@media (prefers-color-scheme:dark){.n{fill:#F0F6FC}.c{fill:#9198A1}}
+</style>
+<line x1="-1" y1="66" x2="81" y2="66" stroke="#E86FA5" stroke-width="8" stroke-linecap="butt"/>
+<circle cx="40" cy="66" r="6.5" fill="#fff" stroke="#1B1020" stroke-width="2.5"/>
+<text class="n" x="40" y="92">Data Centre</text><text class="c" x="40" y="103.5">internships</text>
+</svg>
