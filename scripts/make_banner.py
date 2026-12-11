@@ -521,21 +521,24 @@ def email_button() -> str:
 # ---- the Ivory Line: a subway-style map of the city, one SVG per station --------------------
 # GitHub can't make parts of one image clickable, so each station is its own image. They share
 # one size and the line runs edge to edge, so placed side by side they join up into one line.
-# (name lines, caption lines): long names and captions are broken by hand to fit STATION_W.
-STATIONS = [
-    (["City Hall"], ["about & contact"]),
-    (["Data Centre"], ["internships"]),
-    (["Product", "Studio"], ["case studies"]),
-    (["Arcade"], ["side projects"]),
-    (["Campus"], ["school & thesis"]),
-    (["Community", "Centre"], ["clubs &", "leadership"]),
-    (["Events", "Garden"], ["events I", "planned"]),
-    (["Airport"], ["travels"]),
-    (["Post Office"], ["email & resume"]),
-    (["Construction", "Site"], ["what's new"]),
+# Labels alternate above and below the line, so a label is free to spread over its neighbours'
+# slots (their own labels are on the other side). Each SVG draws the parts of its neighbours'
+# labels that fall inside it; side by side, the pieces join up. That keeps every station to two
+# lines of text (name, caption) at a readable size while all ten fit across a README.
+STATIONS = [  # (name, caption)
+    ("City Hall", "About & contact"),
+    ("Data Centre", "Internships"),
+    ("Product Studio", "Case studies"),
+    ("Arcade", "Side projects"),
+    ("Campus", "School & thesis"),
+    ("Community Centre", "Clubs & leadership"),
+    ("Events Garden", "Events I planned"),
+    ("Airport", "Travels"),
+    ("Post Office", "Email & resume"),
+    ("Construction Site", "What's new"),
 ]
-STATION_W, STATION_H, LINE_Y = 80, 132, 66
-NAME_PX, NAME_LH, CAP_PX, CAP_LH = 11.5, 13, 9.5, 11.5
+STATION_W, STATION_H, LINE_Y = 80, 84, 42
+NAME_PX, CAP_PX = 11.5, 9.5
 FONT_STACK = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 
 
@@ -543,36 +546,39 @@ def _esc(s: str) -> str:
     return s.replace("&", "&amp;").replace("<", "&lt;").replace("'", "&#39;")
 
 
+def _label(j: int, offset: float) -> str:
+    """Station j's name and caption, drawn in the SVG whose left edge is `offset` px after
+    station j's. Odd stations (1st, 3rd, ...) sit above the line, even ones below. The two
+    ends of the line hang their labels inwards so nothing runs off the edge of the map."""
+    name, cap = STATIONS[j]
+    if j == 0:
+        x, anchor = 2 - offset, "start"
+    elif j == len(STATIONS) - 1:
+        x, anchor = STATION_W - 2 - offset, "end"
+    else:
+        x, anchor = STATION_W / 2 - offset, "middle"
+    if j % 2 == 0:  # above: caption nearest the line
+        yn, yc = LINE_Y - 29.5, LINE_Y - 17
+    else:  # below: name nearest the line
+        yn, yc = LINE_Y + 26, LINE_Y + 37.5
+    return (f'<text class="n" x="{x:g}" y="{yn:g}" text-anchor="{anchor}">{_esc(name)}</text>'
+            f'<text class="c" x="{x:g}" y="{yc:g}" text-anchor="{anchor}">{_esc(cap)}</text>')
+
+
 def station(i: int) -> str:
-    """Station i (0-based). Odd stations (1st, 3rd, ...) are labelled above the line, even below."""
-    names, caps = STATIONS[i]
+    """Station i (0-based), plus the pieces of its neighbours' labels that reach into it."""
+    name, cap = STATIONS[i]
     first, last = i == 0, i == len(STATIONS) - 1
     cx, cy = STATION_W / 2, LINE_Y
-    lines = [("n", s) for s in names] + [("c", s) for s in caps]
-    above = i % 2 == 0
-    placed = []
-    if above:  # stack upwards from just above the dot
-        y = cy - 17
-        for k, (kind, s) in enumerate(reversed(lines)):
-            placed.append((kind, s, y))
-            nxt = list(reversed(lines))[k + 1][0] if k + 1 < len(lines) else kind
-            y -= NAME_LH if nxt == "n" else CAP_LH
-    else:  # stack downwards from just below the dot
-        y = cy + 26
-        for k, (kind, s) in enumerate(lines):
-            placed.append((kind, s, y))
-            y += NAME_LH if (lines[k + 1][0] if k + 1 < len(lines) else kind) == "n" else CAP_LH
-    text = "".join(
-        f'<text class="{kind}" x="{cx:g}" y="{y:g}">{_esc(s)}</text>' for kind, s, y in placed
-    )
+    text = "".join(_label(j, (i - j) * STATION_W) for j in (i - 1, i, i + 1) if 0 <= j < len(STATIONS))
     # the line: edge to edge, except the two ends of the whole line, which stop short with a round cap
     x0 = cx - 24 if first else -1
     x1 = cx + 24 if last else STATION_W + 1
-    label = " · ".join([" ".join(names), " ".join(caps)])
+    label = f"{name} · {cap}"
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {STATION_W} {STATION_H}" width="{STATION_W}" height="{STATION_H}" role="img" aria-label="{_esc(label)}">
 <title>{_esc(label)}</title>
 <style>
-text{{font-family:{FONT_STACK};text-anchor:middle}}
+text{{font-family:{FONT_STACK}}}
 .n{{font-size:{NAME_PX}px;font-weight:700;fill:#1F2328}}
 .c{{font-size:{CAP_PX}px;fill:#59636E}}
 @media (prefers-color-scheme:dark){{.n{{fill:#F0F6FC}}.c{{fill:#9198A1}}}}
@@ -587,7 +593,7 @@ text{{font-family:{FONT_STACK};text-anchor:middle}}
 def line_label() -> str:
     """The pink IVORY LINE sign above the map."""
     label, px = "IVORY LINE", 2
-    w, h = round(text_width(label, px)), 7 * px
+    w, h = round(text_width(label, px)), 7 * px + 8  # 8 px of space under it, above the labels
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Ivory Line" shape-rendering="crispEdges">
 <title>Ivory Line</title>
 {pixel_text(label, 0, 0, px, P["pink"])}
