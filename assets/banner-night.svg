@@ -24,6 +24,8 @@
 @keyframes balloon{to{transform:translateY(-5px)}}
 .hoist{animation:hoist 4s ease-in-out infinite alternate}
 @keyframes hoist{to{transform:translateY(-30px)}}
+.cable{transform-box:fill-box;transform-origin:50% 0;animation:cable 4s ease-in-out infinite alternate}
+@keyframes cable{to{transform:scaleY(.53125)}}
 .flag{transform-box:fill-box;transform-origin:0 50%;animation:flag 1.2s ease-in-out infinite alternate}
 @keyframes flag{to{transform:scaleX(.82)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.walk{transform:translateX(456px)}.fly{transform:translate(860px,60px) rotate(-6deg)}}
@@ -507,7 +509,7 @@
 <path d="M1176 222 l6 6" stroke="#282F3D" stroke-width="1"/>
 <rect x="1100" y="66" width="96" height="6" fill="#957D2E"/>
 <rect x="1182" y="72" width="12" height="10" fill="#282F3D"/>
-<g class="hoist"><rect x="1121" y="72" width="1" height="64" fill="#282F3D"/><rect x="1112" y="136" width="20" height="8" fill="#894370"/></g>
+<rect class="cable" x="1121" y="72" width="1" height="64" fill="#282F3D"/><rect class="hoist" x="1112" y="136" width="20" height="8" fill="#894370"/>
 <path d="M1090 232 l4 -12 l4 12z" fill="#925C2D"/>
 <path d="M1192 232 l4 -12 l4 12z" fill="#925C2D"/>
 <rect x="0" y="232" width="1200" height="18" fill="#396E39"/>

@@ -323,8 +323,9 @@ def construction(s: Scene) -> None:
         s.add(f'<path d="M1176 {y} l6 6" stroke="{s.c("dark")}" stroke-width="1"/>')
     s.rect(1100, 66, 96, 6, "yellow")
     s.rect(1182, 72, 12, 10, "dark")
-    s.add(f'<g class="hoist"><rect x="1121" y="72" width="1" height="64" fill="{s.c("dark")}"/>'
-          f'<rect x="1112" y="136" width="20" height="8" fill="{s.c("signPink")}"/></g>')
+    # the cable hangs from the trolley and shortens as the load rises, so it never pokes above the jib
+    s.add(f'<rect class="cable" x="1121" y="72" width="1" height="64" fill="{s.c("dark")}"/>'
+          f'<rect class="hoist" x="1112" y="136" width="20" height="8" fill="{s.c("signPink")}"/>')
     # cones
     for x in (1094, 1196):
         s.add(f'<path d="M{x - 4} 232 l4 -12 l4 12z" fill="{s.c("cone")}"/>')
@@ -410,6 +411,8 @@ CSS = """
 @keyframes balloon{to{transform:translateY(-5px)}}
 .hoist{animation:hoist 4s ease-in-out infinite alternate}
 @keyframes hoist{to{transform:translateY(-30px)}}
+.cable{transform-box:fill-box;transform-origin:50% 0;animation:cable 4s ease-in-out infinite alternate}
+@keyframes cable{to{transform:scaleY(.53125)}}
 .flag{transform-box:fill-box;transform-origin:0 50%;animation:flag 1.2s ease-in-out infinite alternate}
 @keyframes flag{to{transform:scaleX(.82)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.walk{transform:translateX(456px)}.fly{transform:translate(860px,60px) rotate(-6deg)}}
