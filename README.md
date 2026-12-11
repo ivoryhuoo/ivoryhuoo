@@ -44,16 +44,6 @@
 
 <sub>Every building is a section of the portfolio. Step inside at <a href="https://ivoryhuoo.github.io">ivoryhuoo.github.io</a>.</sub>
 
-### 🚧 Construction Log
-
-<!-- CONSTRUCTION-LOG:START -->
-| Date | What went up | Commit |
-| :-- | :-- | :-- |
-| 7 Oct 2026 | modified readme | [`214c4a9`](https://github.com/ivoryhuoo/ivoryhuoo.github.io/commit/214c4a963869d64d6840536d7f0d0ba6ee7de7b1) |
-| 7 Oct 2026 | modifying changes with new resume | [`03a1c78`](https://github.com/ivoryhuoo/ivoryhuoo.github.io/commit/03a1c7841d68991768576ba43672122633a95d51) |
-| 7 Oct 2026 | Quick view, post office updates & skills | [`b542606`](https://github.com/ivoryhuoo/ivoryhuoo.github.io/commit/b5426067d4c940ba7b8b12cb30b0658156c1aa80) |
-<!-- CONSTRUCTION-LOG:END -->
-
 ### 🧱 Building materials
 
 <img alt="Python" src="https://img.shields.io/badge/Python-C8372D?style=flat-square&logo=python&logoColor=white"> <img alt="Java" src="https://img.shields.io/badge/Java-C8372D?style=flat-square&logo=openjdk&logoColor=white"> <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-C8372D?style=flat-square&logo=typescript&logoColor=white"> <img alt="SQL" src="https://img.shields.io/badge/SQL-C8372D?style=flat-square&logo=postgresql&logoColor=white"> <img alt="React" src="https://img.shields.io/badge/React-4F2683?style=flat-square&logo=react&logoColor=3FE8F5"> <img alt="Three.js" src="https://img.shields.io/badge/Three.js-4F2683?style=flat-square&logo=threedotjs&logoColor=3FE8F5"> <img alt="PySpark" src="https://img.shields.io/badge/PySpark-2D6CDF?style=flat-square&logo=apachespark&logoColor=white"> <img alt="Databricks" src="https://img.shields.io/badge/Databricks-2D6CDF?style=flat-square&logo=databricks&logoColor=white"> <img alt="Power Apps" src="https://img.shields.io/badge/Power_Apps-2D6CDF?style=flat-square"> <img alt="Jira" src="https://img.shields.io/badge/Jira-3E8E7E?style=flat-square&logo=jira&logoColor=white"> <img alt="Figma" src="https://img.shields.io/badge/Figma-3E8E7E?style=flat-square&logo=figma&logoColor=white">
