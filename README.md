@@ -28,7 +28,7 @@
 ### 🗺️ City map
 
 <p>
-  <img alt="Ivory Line" src="assets/line/ivory-line-label.svg" align="absmiddle"> Step inside at <a href="https://ivoryhuoo.github.io">ivoryhuoo.github.io</a>
+  <img alt="Ivory Line" src="assets/line/ivory-line-label.svg" align="absmiddle"> <sub>10 stops · Step inside at <a href="https://ivoryhuoo.github.io">ivoryhuoo.github.io</a></sub>
 </p>
 
 <p align="center">

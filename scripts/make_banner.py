@@ -593,15 +593,16 @@ text{{font-family:{FONT_STACK}}}
 def line_label() -> str:
     """The Ivory Line's name sign: white pixel letters on a box in the line's pink. A strip of
     transparent space on the left lines its edge up with the round start of the line below
-    (the cap sits at x=12 of the first 80 px station)."""
-    label, px, pad_x, pad_y, indent = "IVORY LINE", 2, 8, 5, 12
+    (the cap sits at x=12 of the first 80 px station). A strip on top (drop) lowers the box's
+    centre to meet the small <sub> text beside it, which GitHub nudges below the baseline."""
+    label, px, pad_x, pad_y, indent, drop = "IVORY LINE", 2, 8, 5, 12, 5
     tw, th = text_width(label, px), 7 * px
     bw, bh = round(tw + 2 * pad_x), th + 2 * pad_y
-    w = indent + bw
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {bh}" width="{w}" height="{bh}" role="img" aria-label="Ivory Line">
+    w, h = indent + bw, drop + bh
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Ivory Line">
 <title>Ivory Line</title>
-<rect x="{indent}" y="0" width="{bw}" height="{bh}" rx="3" fill="{P["pink"]}"/>
-<g shape-rendering="crispEdges">{pixel_text(label, indent + pad_x, pad_y, px, "#fff")}</g>
+<rect x="{indent}" y="{drop}" width="{bw}" height="{bh}" rx="3" fill="{P["pink"]}"/>
+<g shape-rendering="crispEdges">{pixel_text(label, indent + pad_x, drop + pad_y, px, "#fff")}</g>
 </svg>
 '''
 
