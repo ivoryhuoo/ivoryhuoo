@@ -9,7 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/ivory-huo"><img alt="LinkedIn" src="assets/linkedin-button.svg" height="48"></a> <a href="https://ivoryhuoo.github.io"><img alt="▶ Visit the city" src="assets/visit-button.svg" height="48"></a> <a href="mailto:huo.ivory@gmail.com"><img alt="Email" src="assets/email-button.svg" height="48"></a><br>
+  <a href="https://ivoryhuoo.github.io"><img alt="▶ Visit the city" src="assets/visit-button.svg" height="48"></a><br>
+  <a href="https://www.linkedin.com/in/ivory-huo"><img alt="LinkedIn" src="assets/linkedin-button.svg" height="48"></a> <a href="mailto:huo.ivory@gmail.com"><img alt="Email" src="assets/email-button.svg" height="48"></a><br>
   <sub>In a hurry? Skip the journey and read the <a href="https://ivoryhuoo.github.io/#quick"><b>quick view</b></a>.</sub>
 </p>
 
