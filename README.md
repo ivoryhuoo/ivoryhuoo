@@ -23,7 +23,7 @@
 - 🎓 **Currently:** Final year of Honours Specialization in Computer Science at Western (grad April 2027): Greater Toronto Area, Canada
 - 💼 **Previously:** TD Bank (Business Systems Analyst '26, Software Engineer '25) and Synic Software (Full-Stack SWE '24, Web Dev '23)
 - 🏗️ **Now building:** This City, my undergraduate thesis, new applications coming soon!
-- 📬 **Open to:** 2027 New-grad PM / APM roles · [LinkedIn](https://linkedin.com/in/ivory-huo) · [Email](mailto:huo.ivory@gmail.com)
+- 📬 **Open to:** 2027 New-grad PM / APM roles
 
 ### 🗺️ City map
 
