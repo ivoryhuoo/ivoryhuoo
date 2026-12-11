@@ -3,7 +3,8 @@
 
     python3 scripts/make_banner.py
 
-writes assets/banner.svg, assets/banner-night.svg and assets/visit-button.svg.
+writes assets/banner.svg, assets/banner-night.svg, and the visit, linkedin and email
+buttons in assets/.
 Colours come from ivoryhuoo.github.io/src/world/palette.ts, so the README matches
 the site. Animation is CSS inside the SVG (GitHub strips CSS from the README
 itself, but not from an SVG shown as an image), and it stops for visitors who
@@ -37,6 +38,7 @@ P = dict(
     uiPink="#FFC2DD", ink="#1B1020",
     skin="#EFC7A2", hair="#141418", shirt="#F29AB8", shirtTrim="#E07FA2",
     pants="#1C1C21", belt="#0E0E10",
+    skyEdge="#7DBFE6", yellowEdge="#D9A514",  # bottom edges of the LinkedIn / Email buttons
 )
 
 
@@ -75,6 +77,10 @@ FONT = {
     "'": ["00100", "00100", "01000", "00000", "00000", "00000", "00000"],
     ",": ["00000", "00000", "00000", "00000", "00100", "00100", "01000"],
     "·": ["00000", "00000", "00000", "00100", "00000", "00000", "00000"],
+    # LinkedIn "in" badge: the letters are holes, so the button colour shows through
+    "▣": ["1111111", "1011111", "1111111", "1010011", "1010101", "1010101", "1111111"],
+    # envelope with its flap
+    "✉": ["0000000", "1111111", "1100011", "1010101", "1001001", "1000001", "1111111"],
     "▶": ["01000", "01100", "01110", "01111", "01110", "01100", "01000"],
     " ": ["00000"] * 7,
 }
@@ -466,29 +472,57 @@ def banner(night: bool) -> str:
 '''
 
 
-def visit_button() -> str:
-    label = "▶ VISIT THE CITY"
-    px = 2.5
-    tw = text_width(label, px)
-    w, h, pad = round(tw + 56), 46, 28
+def lego_button(label: str, aria: str, face: str, edge: str, *, px: float, h: int, pad: int,
+                edge_h: int, rx: int, stud: tuple[int, int, int, int], total_h: int | None = None) -> str:
+    """A brick with studs on top and a thick darker bottom edge. total_h adds transparent space
+    above it, so smaller buttons share the Visit button's height and line up along the bottom."""
+    sw, sh, pitch, margin = stud
+    w = round(text_width(label, px) + 2 * pad)
+    full = total_h or h + sh
+    top = full - h - sh  # transparent space above the studs
     studs = "".join(
-        f'<rect x="{x}" y="0" width="12" height="6" fill="{P["balloonPink"]}"/><rect x="{x}" y="0" width="4" height="6" fill="#fff" opacity=".4"/>'
-        for x in range(16, w - 16, 24)
+        f'<rect x="{x}" y="{top}" width="{sw}" height="{sh}" fill="{face}"/><rect x="{x}" y="{top}" width="{sw // 3}" height="{sh}" fill="#fff" opacity=".4"/>'
+        for x in range(margin, w - margin, pitch)
     )
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h + 6}" width="{w}" height="{h + 6}" role="img" aria-label="Visit the city" shape-rendering="crispEdges">
-<title>Visit the city</title>
+    y = top + sh
+    hi = 3 if edge_h >= 6 else 2  # highlight strip along the top face
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {full}" width="{w}" height="{full}" role="img" aria-label="{aria}" shape-rendering="crispEdges">
+<title>{aria}</title>
 {studs}
-<rect x="0" y="6" width="{w}" height="{h}" rx="4" fill="{P["signPink"]}"/>
-<rect x="0" y="6" width="{w}" height="{h - 6}" rx="4" fill="{P["balloonPink"]}"/>
-<rect x="4" y="9" width="{w - 8}" height="3" fill="#fff" opacity=".35"/>
-{pixel_text(label, pad, 6 + (h - 6 - 7 * px) / 2, px, P["ink"])}
+<rect x="0" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{edge}"/>
+<rect x="0" y="{y}" width="{w}" height="{h - edge_h}" rx="{rx}" fill="{face}"/>
+<rect x="{rx}" y="{y + 3}" width="{w - 2 * rx}" height="{hi}" fill="#fff" opacity=".35"/>
+{pixel_text(label, pad, y + (h - edge_h - 7 * px) / 2, px, P["ink"])}
 </svg>
 '''
 
+
+VISIT_H = 46 + 6  # face + studs; the small buttons are padded up to this height
+
+
+def visit_button() -> str:
+    return lego_button("▶ VISIT THE CITY", "Visit the city", P["balloonPink"], P["signPink"],
+                       px=2.5, h=46, pad=28, edge_h=6, rx=4, stud=(12, 6, 24, 16))
+
+
+def small_button(label: str, aria: str, face: str, edge: str) -> str:
+    """Smaller than Visit so it stays the main button, but the same total height."""
+    return lego_button(label, aria, face, edge, px=2, h=36, pad=18, edge_h=5, rx=3,
+                       stud=(10, 5, 20, 12), total_h=VISIT_H)
+
+
+def linkedin_button() -> str:
+    return small_button("▣ LINKEDIN", "LinkedIn", P["sky"], P["skyEdge"])
+
+
+def email_button() -> str:
+    return small_button("✉ EMAIL", "Email", P["yellow"], P["yellowEdge"])
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     (OUT / "banner.svg").write_text(banner(False), encoding="utf-8")
     (OUT / "banner-night.svg").write_text(banner(True), encoding="utf-8")
     (OUT / "visit-button.svg").write_text(visit_button(), encoding="utf-8")
+    (OUT / "linkedin-button.svg").write_text(linkedin_button(), encoding="utf-8")
+    (OUT / "email-button.svg").write_text(email_button(), encoding="utf-8")
     print("wrote", ", ".join(p.name for p in sorted(OUT.glob("*.svg"))))
