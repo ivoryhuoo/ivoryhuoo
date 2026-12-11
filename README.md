@@ -41,8 +41,4 @@
 
 ### 🏙️ Contribution City
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile-3d-contrib/profile-city-night.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile-3d-contrib/profile-city-day.svg">
-  <img alt="My GitHub contributions drawn as an isometric brick city" src="profile-3d-contrib/profile-city-day.svg" width="100%">
-</picture>
+<img alt="My GitHub contributions for the past year drawn as a brick city skyline, one building per week, with contribution stats and top languages" src="assets/contributions.svg" width="100%">
