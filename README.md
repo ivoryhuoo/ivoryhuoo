@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://ivoryhuoo.github.io"><img alt="▶ Visit the city" src="assets/visit-button.svg" height="48"></a><br>
-  <sub>In a hurry? Skip the walk and read the <a href="https://ivoryhuoo.github.io/#quick"><b>quick view</b></a>.</sub>
+  <sub>In a hurry? Skip the journey and read the <a href="https://ivoryhuoo.github.io/#quick"><b>quick view</b></a>.</sub>
 </p>
 
 <!-- Demo GIF slot: record assets/city-demo.gif, then delete this line and the one below.
